@@ -8,6 +8,13 @@ import Badge from '../../components/ui/Badge';
 import { Select } from '../../components/ui/Input';
 import { FileText, ArrowRight, TrendingDown } from 'lucide-react';
 
+function getTransferQtyForBranch(transfer, branchId, productId) {
+  if (transfer.status !== 'Confirmed' || transfer.productId !== productId) return 0;
+  if (transfer.fromBranch === branchId) return -Number(transfer.qty);
+  if (transfer.toBranch === branchId) return Number(transfer.qty);
+  return 0;
+}
+
 export default function StockMovement() {
   const { state } = useApp();
   const { branches, products, sales, goodsReceiving, transfers, adjustments, stocktakes, inventory } = state;
@@ -55,17 +62,11 @@ export default function StockMovement() {
 
       // Transfers on date
       transfers.forEach(tf => {
-        if (tf.status !== 'Confirmed') return;
+        const qtyChange = getTransferQtyForBranch(tf, selectedBranch, prod.id);
+        if (!qtyChange) return;
         const tfDate = new Date(tf.confirmedAt || tf.createdAt);
         if (tfDate >= startOfSelectedDay && tfDate <= endOfSelectedDay) {
-          if (tf.fromBranchId === selectedBranch) {
-            const item = tf.items.find(i => i.productId === prod.id);
-            if (item) transfersOn -= item.qty; // Outbound
-          }
-          if (tf.toBranchId === selectedBranch) {
-            const item = tf.items.find(i => i.productId === prod.id);
-            if (item) transfersOn += item.qty; // Inbound
-          }
+          transfersOn += qtyChange;
         }
       });
 
@@ -103,17 +104,11 @@ export default function StockMovement() {
       });
 
       transfers.forEach(tf => {
-        if (tf.status !== 'Confirmed') return;
+        const qtyChange = getTransferQtyForBranch(tf, selectedBranch, prod.id);
+        if (!qtyChange) return;
         const tfDate = new Date(tf.confirmedAt || tf.createdAt);
         if (tfDate > endOfSelectedDay) {
-          if (tf.fromBranchId === selectedBranch) {
-            const item = tf.items.find(i => i.productId === prod.id);
-            if (item) transfersAfter -= item.qty;
-          }
-          if (tf.toBranchId === selectedBranch) {
-            const item = tf.items.find(i => i.productId === prod.id);
-            if (item) transfersAfter += item.qty;
-          }
+          transfersAfter += qtyChange;
         }
       });
 
