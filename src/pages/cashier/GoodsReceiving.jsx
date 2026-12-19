@@ -53,7 +53,7 @@ export default function GoodsReceiving() {
   const branchId = session?.branchId || branches.filter(b => b.active)[0]?.id;
   const isAdmin = session?.role === 'Admin';
 
-  const defaultSupplierId = suppliers[0]?.id || 'unknown';
+  const defaultSupplierId = suppliers[0]?.id || '';
   const [supplierId, setSupplierId] = useState(isAdmin ? '' : defaultSupplierId);
   const [selectedBranch, setSelectedBranch] = useState(branchId);
   const [items, setItems] = useState([]);
@@ -83,7 +83,7 @@ export default function GoodsReceiving() {
 
   const confirm = () => {
     const finalSupplierId = isAdmin ? supplierId : defaultSupplierId;
-    if (isAdmin && !finalSupplierId) { showToast('Select a supplier', 'error'); return; }
+    if (!finalSupplierId) { showToast('Add a supplier before recording goods received', 'error'); return; }
     if (items.length === 0) { showToast('Add at least one item', 'error'); return; }
 
     const entry = { id: 'gr_' + Date.now(), branchId: selectedBranch, supplierId: finalSupplierId, receivedBy: session.employeeId, items: [...items], createdAt: new Date().toISOString() };
@@ -206,7 +206,12 @@ export default function GoodsReceiving() {
               </div>
             </div>
           )}
-          <Button variant="primary" className="w-full" disabled={items.length === 0 || (isAdmin && !supplierId)} onClick={confirm}>
+          {suppliers.length === 0 && (
+            <p className="text-xs text-rag-amber mb-3">
+              No suppliers configured. Ask an admin to add a supplier before recording this receipt.
+            </p>
+          )}
+          <Button variant="primary" className="w-full" disabled={items.length === 0 || !(isAdmin ? supplierId : defaultSupplierId)} onClick={confirm}>
             <CheckCircle size={16} /> Confirm Receiving
           </Button>
         </Card>

@@ -6,6 +6,44 @@ import Button from '../../components/ui/Button';
 import { Input, FormRow } from '../../components/ui/Input';
 import { Save, UploadCloud } from 'lucide-react';
 
+const MAX_LOGO_DATA_URL_LENGTH = 60 * 1024;
+
+async function prepareLogo(file) {
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('The logo image could not be read'));
+    reader.readAsDataURL(file);
+  });
+  if (typeof dataUrl !== 'string') throw new Error('The logo image could not be read');
+  if (dataUrl.length <= MAX_LOGO_DATA_URL_LENGTH) return dataUrl;
+
+  const image = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('The logo image could not be processed'));
+    img.src = dataUrl;
+  });
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('The logo image could not be processed');
+
+  const largestDimension = Math.max(image.naturalWidth, image.naturalHeight);
+  for (const dimension of [512, 384, 256, 192, 128, 64]) {
+    const scale = Math.min(1, dimension / largestDimension);
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    for (const quality of [0.9, 0.75, 0.6, 0.45]) {
+      const compressed = canvas.toDataURL('image/webp', quality);
+      if (compressed.length <= MAX_LOGO_DATA_URL_LENGTH) return compressed;
+    }
+  }
+  throw new Error('Choose a smaller logo image');
+}
+
 export default function Settings() {
   const { state, dispatch, logAudit, showToast } = useApp();
   const { company } = state;
@@ -18,15 +56,17 @@ export default function Settings() {
   const [expiryWarningDays, setExpiryWarningDays] = useState(company.expiryWarningDays || 30);
   const [logo, setLogo] = useState(company.logo || '');
 
-  const handleLogoUpload = (e) => {
+  const handleLogoUpload = async (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setLogo(event.target.result);
-        showToast('Logo loaded successfully', 'success');
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+    try {
+      if (!file.type.startsWith('image/')) throw new Error('Choose an image file');
+      setLogo(await prepareLogo(file));
+      showToast('Logo loaded successfully', 'success');
+    } catch (error) {
+      showToast(error.message || 'The logo image could not be saved', 'error');
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -38,7 +78,18 @@ export default function Settings() {
     }
     dispatch({
       type: 'UPDATE_COMPANY',
-      payload: { name, address, phone, email, taxPin, expiryWarningDays: parseInt(expiryWarningDays) || 30, logo },
+      payload: {
+        id: company.id,
+        name,
+        address,
+        phone,
+        email,
+        taxPin,
+        businessReg: company.businessReg || null,
+        currency: company.currency || 'KSh',
+        expiryWarningDays: parseInt(expiryWarningDays) || 30,
+        logo,
+      },
     });
     logAudit('SETTINGS_CHANGE', `System settings updated: Name changed to "${name}"`);
     showToast('Settings saved successfully', 'success');

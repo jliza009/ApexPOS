@@ -343,13 +343,55 @@ app.post('/api/sync', async (req, res) => {
             'INSERT INTO goods_receiving_items (receiving_id, product_id, qty, buy_price, expiry_date) VALUES (?,?,?,?,?)',
             [gr.id, item.productId, item.qty, item.buyPrice, item.expiryDate]
           );
+        }
+        break;
+      }
+      case 'ADD_TRANSFER': {
+        const t = payload;
+        await conn.execute(
+          `INSERT INTO transfer_records
+             (id, from_branch, to_branch, product_id, qty, initiated_by, confirmed_by, status, created_at, confirmed_at)
+           VALUES (?,?,?,?,?,?,?,?,?,?)`,
+          [
+            t.id,
+            t.fromBranch,
+            t.toBranch,
+            t.productId,
+            t.qty,
+            t.initiatedBy,
+            t.confirmedBy || null,
+            t.status,
+            t.createdAt.replace('Z', '').slice(0, 19).replace('T', ' '),
+            t.confirmedAt ? t.confirmedAt.replace('Z', '').slice(0, 19).replace('T', ' ') : null,
+          ]
+        );
+        break;
+      }
+      case 'CONFIRM_TRANSFER': {
+        const t = payload;
+        await conn.execute(
+          `UPDATE transfer_records
+           SET status='Confirmed', confirmed_by=?, confirmed_at=?
+           WHERE id=? AND status='Pending'`,
+          [t.by, t.at.replace('Z', '').slice(0, 19).replace('T', ' '), t.id]
+        );
+        break;
+      }
+      case 'ADD_STOCKTAKE': {
+        const stocktake = payload;
+        await conn.execute(
+          'INSERT INTO stocktakes (id, branch_id, submitted_by, created_at) VALUES (?,?,?,?)',
+          [
+            stocktake.id,
+            stocktake.branchId,
+            stocktake.submittedBy,
+            stocktake.createdAt.replace('Z', '').slice(0, 19).replace('T', ' '),
+          ]
+        );
+        for (const [productId, countedQty] of Object.entries(stocktake.counts)) {
           await conn.execute(
-            'INSERT INTO inventory (branch_id, product_id, qty) VALUES (?,?,?) ON DUPLICATE KEY UPDATE qty = qty + VALUES(qty)',
-            [gr.branchId, item.productId, item.qty]
-          );
-          await conn.execute(
-            'INSERT INTO inventory_batches (branch_id, product_id, qty, expiry_date) VALUES (?,?,?,?)',
-            [gr.branchId, item.productId, item.qty, item.expiryDate]
+            'INSERT INTO stocktake_counts (stocktake_id, product_id, counted_qty) VALUES (?,?,?)',
+            [stocktake.id, productId, countedQty]
           );
         }
         break;

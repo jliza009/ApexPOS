@@ -190,6 +190,7 @@ function ReceiptModal({ open, onClose, sale, products, employees, branches, comp
       <style>body{font-family:'Courier New',monospace;font-size:13px;padding:20px;background:#fff;color:#000}
       .row{display:flex;justify-content:space-between;margin-bottom:4px}
       .bold{font-weight:700}.big{font-size:16px}.center{text-align:center}
+      .receipt-logo{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 8px}
       hr{border:none;border-top:1px dashed #ccc;margin:10px 0}</style></head>
       <body>${content}<script>window.onload=()=>{window.print();window.close()}<\/script></body></html>`);
     w.document.close();
@@ -205,7 +206,7 @@ function ReceiptModal({ open, onClose, sale, products, employees, branches, comp
       <div id="receipt-content" className="font-mono text-xs bg-white text-gray-900 p-5 rounded-xl">
         <div className="text-center mb-3">
           {company?.logo && (
-            <img src={company.logo} alt="Branding Logo" className="w-14 h-14 object-contain mx-auto mb-2" />
+            <img src={company.logo} alt="Branding Logo" className="receipt-logo w-14 h-14 object-contain mx-auto mb-2" />
           )}
           <div className="font-black text-xl">{company?.name || 'ApexPOS'}</div>
           <div className="text-sm">{branch?.name}</div>
@@ -243,15 +244,27 @@ function ReceiptModal({ open, onClose, sale, products, employees, branches, comp
 // ── Main Checkout Page ────────────────────────────────────
 export default function Checkout() {
   const { state, dispatch, logAudit, showToast } = useApp();
-  const { session, products, categories, inventory, sales, isOnline, apiConnected, company } = state;
-  const branchId = session?.branchId;
+  const { session, products, categories, inventory, sales, isOnline, apiConnected, company, branches } = state;
+  const activeBranches = branches.filter(branch => branch.active);
 
   const [cart, setCart] = useState([]);
+  const [selectedBranchId, setSelectedBranchId] = useState('');
   const [query, setQuery] = useState('');
   const [catFilter, setCatFilter] = useState('');
   const [payOpen, setPayOpen] = useState(false);
   const [receipt, setReceipt] = useState(null);
   const scanRef = useRef(null);
+  const branchId = session?.role === 'Admin'
+    ? activeBranches.some(branch => branch.id === selectedBranchId)
+      ? selectedBranchId
+      : activeBranches[0]?.id
+    : session?.branchId;
+
+  const selectCheckoutBranch = (nextBranchId) => {
+    if (cart.length > 0 && !window.confirm('Changing branches will clear the current cart. Continue?')) return;
+    setCart([]);
+    setSelectedBranchId(nextBranchId);
+  };
 
   const addToCart = useCallback((productId) => {
     const prod = getProduct(productId, products);
@@ -321,6 +334,22 @@ export default function Checkout() {
     <div className="h-[calc(100vh-5rem)] flex gap-4">
       {/* Product Panel */}
       <div className="flex-1 flex flex-col bg-surface-card border border-white/7 rounded-2xl overflow-hidden">
+        {session?.role === 'Admin' && (
+          <div className="flex items-center justify-between gap-4 p-3 border-b border-white/7 shrink-0">
+            <div>
+              <div className="text-sm font-bold text-slate-100">Admin Checkout</div>
+              <div className="text-xs text-slate-500 mt-0.5">
+                {branchId ? `Sales and stock for ${getBranch(branchId, branches)?.name}` : 'Select an active branch to start checkout'}
+              </div>
+            </div>
+            <div className="w-64">
+              <Select label="Checkout Branch" value={branchId || ''} onChange={e => selectCheckoutBranch(e.target.value)}>
+                <option value="" disabled>Select a branch</option>
+                {activeBranches.map(branch => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
+              </Select>
+            </div>
+          </div>
+        )}
         {/* Search & Scan */}
         <div className="p-3 border-b border-white/7 shrink-0">
           <div className="relative">
