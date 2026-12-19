@@ -347,6 +347,13 @@ app.post('/api/sync', async (req, res) => {
 
 const port = Number(process.env.PORT || 3001);
 
+app.get("/", (req, res) => {
+  res.json({
+    message: "ApexPOS API is running successfully",
+    status: "OK"
+  });
+});
+
 app.listen(port, "0.0.0.0", () => {
   console.log(`ApexPOS API listening on port ${port}`);
 });
