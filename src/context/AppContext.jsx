@@ -143,6 +143,12 @@ export function AppProvider({ children }) {
     };
   }, []);
 
+  const showToast = useCallback((message, type = 'info', duration = 3500) => {
+    const id = 'toast_' + Date.now();
+    dispatch({ type: 'ADD_TOAST', payload: { id, message, type } });
+    setTimeout(() => dispatch({ type: 'REMOVE_TOAST', payload: id }), duration);
+  }, []);
+
   const smartDispatch = useCallback((action) => {
     dispatch(action);
     if (!stateRef.current.apiConnected || !SYNC_ACTIONS.has(action.type)) return;
@@ -150,8 +156,9 @@ export function AppProvider({ children }) {
     if (!domainId) return;
     api.sync(action.type, action.payload, domainId).catch((err) => {
       console.warn('API sync failed:', action.type, err.message);
+      showToast('Unable to save changes to the server. Please try again.', 'error');
     });
-  }, []);
+  }, [showToast]);
 
   const logAudit = useCallback((action, description, branchId = null) => {
     const entry = {
@@ -165,12 +172,6 @@ export function AppProvider({ children }) {
     smartDispatch({ type: 'LOG_AUDIT', payload: entry });
     return entry;
   }, [smartDispatch]);
-
-  const showToast = useCallback((message, type = 'info', duration = 3500) => {
-    const id = 'toast_' + Date.now();
-    dispatch({ type: 'ADD_TOAST', payload: { id, message, type } });
-    setTimeout(() => dispatch({ type: 'REMOVE_TOAST', payload: id }), duration);
-  }, []);
 
   return (
     <AppContext.Provider value={{ state, dispatch: smartDispatch, logAudit, showToast, reloadFromApi: loadFromApi }}>

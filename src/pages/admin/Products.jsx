@@ -17,6 +17,7 @@ function ProductModal({ open, onClose, product }) {
 
   const save = () => {
     if (!form.name || !form.sku) { showToast('Name and SKU are required', 'error'); return; }
+    if (!form.category) { showToast('Select a category before saving this product', 'error'); return; }
     if (product) {
       dispatch({ type:'UPDATE_PRODUCT', payload: { ...product, ...form, buyPrice: +form.buyPrice, sellPrice: +form.sellPrice, lowStockThreshold: +form.lowStockThreshold } });
       logAudit('PRODUCT_EDIT', `Product "${form.name}" updated`);
@@ -38,7 +39,7 @@ function ProductModal({ open, onClose, product }) {
           <Input label="SKU *" value={form.sku} onChange={e => set('sku', e.target.value)} />
           <Input label="Barcode" value={form.barcode || ''} onChange={e => set('barcode', e.target.value)} placeholder="Optional EAN/UPC" />
         </FormRow>
-        <Select label="Category" value={form.category} onChange={e => set('category', e.target.value)}>
+        <Select label="Category *" value={form.category} onChange={e => set('category', e.target.value)}>
           {state.categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
         </Select>
         <FormRow>

@@ -232,6 +232,38 @@ app.post('/api/sync', async (req, res) => {
         }
         break;
       }
+      case 'ADD_SUPPLIER': {
+        const s = payload;
+        await conn.execute(
+          'INSERT INTO suppliers (id, domain_id, name, contact, phone, email, notes) VALUES (?,?,?,?,?,?,?)',
+          [s.id, domainId, s.name, s.contact, s.phone, s.email, s.notes]
+        );
+        break;
+      }
+      case 'UPDATE_SUPPLIER': {
+        const s = payload;
+        await conn.execute(
+          'UPDATE suppliers SET name=?, contact=?, phone=?, email=?, notes=? WHERE id=? AND domain_id=?',
+          [s.name, s.contact, s.phone, s.email, s.notes, s.id, domainId]
+        );
+        break;
+      }
+      case 'ADD_CATEGORY': {
+        const c = payload;
+        await conn.execute(
+          'INSERT INTO categories (id, domain_id, name, icon) VALUES (?,?,?,?)',
+          [c.id, domainId, c.name, c.icon || null]
+        );
+        break;
+      }
+      case 'UPDATE_CATEGORY': {
+        const c = payload;
+        await conn.execute(
+          'UPDATE categories SET name=?, icon=? WHERE id=? AND domain_id=?',
+          [c.name, c.icon || null, c.id, domainId]
+        );
+        break;
+      }
       case 'ADD_PRODUCT': {
         const p = payload;
         await conn.execute(
