@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="30" y1="30" x2="1160" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08111F"/>
+      <stop offset="1" stop-color="#101A2D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#B9F34A"/>
+      <stop offset="1" stop-color="#55D6BE"/>
+    </linearGradient>
+    <linearGradient id="chart" x1="350" y1="310" x2="820" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9F34A" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#B9F34A" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="170" y="83" width="1004" height="510" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg)"/>
+  <circle cx="1090" cy="80" r="220" fill="#B9F34A" fill-opacity=".08"/>
+  <circle cx="45" cy="595" r="230" fill="#55D6BE" fill-opacity=".06"/>
+
+  <g transform="translate(58 72)">
+    <rect width="54" height="54" rx="17" fill="url(#accent)"/>
+    <path d="M17 37 27 16l10 21h-7l-3-7-3 7h-7Z" fill="#101A2D"/>
+    <text x="70" y="39" fill="#F4F7FA" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700">Apex<tspan fill="#B9F34A">POS</tspan></text>
+    <text x="0" y="100" fill="#F4F7FA" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700">Retail, made simpler.</text>
+    <text x="0" y="137" fill="#9AA8BC" font-family="Arial, Helvetica, sans-serif" font-size="19">Sales · Inventory · Branches · Reports</text>
+  </g>
+
+  <rect x="260" y="132" width="900" height="444" rx="24" fill="#000" fill-opacity=".45" filter="url(#shadow)"/>
+  <g>
+    <rect x="242" y="112" width="900" height="444" rx="22" fill="#111B2B" stroke="#FFFFFF" stroke-opacity=".13"/>
+    <path d="M264 112h856a22 22 0 0 1 22 22v31H242v-31a22 22 0 0 1 22-22Z" fill="#182438"/>
+    <circle cx="266" cy="133" r="5" fill="#F87171"/>
+    <circle cx="284" cy="133" r="5" fill="#FBBF24"/>
+    <circle cx="302" cy="133" r="5" fill="#4ADE80"/>
+    <rect x="335" y="125" width="245" height="16" rx="8" fill="#0C1523"/>
+    <text x="465" y="137" text-anchor="middle" fill="#75849A" font-family="Arial, Helvetica, sans-serif" font-size="9">app.apexpos.com</text>
+
+    <rect x="242" y="165" width="174" height="391" fill="#0D1726"/>
+    <rect x="261" y="184" width="30" height="30" rx="10" fill="url(#accent)"/>
+    <text x="276" y="204" text-anchor="middle" fill="#10202B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">A</text>
+    <text x="300" y="204" fill="#EEF3F8" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">ApexPOS</text>
+    <rect x="258" y="235" width="142" height="31" rx="9" fill="#B9F34A" fill-opacity=".13"/>
+    <rect x="270" y="245" width="12" height="12" rx="3" fill="#B9F34A"/>
+    <text x="290" y="255" fill="#C5F86D" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">Dashboard</text>
+    <g fill="#8090A7" font-family="Arial, Helvetica, sans-serif" font-size="11">
+      <text x="290" y="294">Point of Sale</text>
+      <text x="290" y="329">Inventory</text>
+      <text x="290" y="364">Products</text>
+      <text x="290" y="399">Categories</text>
+      <text x="290" y="434">Suppliers</text>
+      <text x="290" y="469">Reports</text>
+    </g>
+    <g fill="none" stroke="#71819A" stroke-width="1.5">
+      <rect x="270" y="282" width="12" height="12" rx="3"/>
+      <path d="M271 318h10v10h-10zM270 354h12M270 389h12M270 424h12M270 459h12"/>
+    </g>
+
+    <text x="440" y="202" fill="#F0F4F9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Good morning, Alex</text>
+    <text x="440" y="221" fill="#8796AB" font-family="Arial, Helvetica, sans-serif" font-size="10">Here is your store overview for today.</text>
+    <rect x="1015" y="185" width="103" height="28" rx="8" fill="#B9F34A"/>
+    <text x="1067" y="203" text-anchor="middle" fill="#17220C" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700">+ New Sale</text>
+
+    <g>
+      <rect x="440" y="243" width="210" height="82" rx="13" fill="#19263A" stroke="#FFFFFF" stroke-opacity=".07"/>
+      <rect x="664" y="243" width="210" height="82" rx="13" fill="#19263A" stroke="#FFFFFF" stroke-opacity=".07"/>
+      <rect x="888" y="243" width="230" height="82" rx="13" fill="#19263A" stroke="#FFFFFF" stroke-opacity=".07"/>
+      <text x="457" y="265" fill="#95A3B7" font-family="Arial, Helvetica, sans-serif" font-size="10">Today's Sales</text>
+      <text x="457" y="294" fill="#F3F6FA" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">KSh 84,250</text>
+      <text x="457" y="311" fill="#B9F34A" font-family="Arial, Helvetica, sans-serif" font-size="9">↑ 12.8% from yesterday</text>
+      <text x="681" y="265" fill="#95A3B7" font-family="Arial, Helvetica, sans-serif" font-size="10">Transactions</text>
+      <text x="681" y="294" fill="#F3F6FA" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">126</text>
+      <text x="681" y="311" fill="#B9F34A" font-family="Arial, Helvetica, sans-serif" font-size="9">Across all active branches</text>
+      <text x="905" y="265" fill="#95A3B7" font-family="Arial, Helvetica, sans-serif" font-size="10">Low Stock Alerts</text>
+      <text x="905" y="294" fill="#F3F6FA" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">08</text>
+      <text x="905" y="311" fill="#FBBF24" font-family="Arial, Helvetica, sans-serif" font-size="9">Products need attention</text>
+    </g>
+
+    <rect x="440" y="341" width="430" height="193" rx="13" fill="#19263A" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <text x="458" y="366" fill="#EAF0F6" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Sales overview</text>
+    <text x="458" y="383" fill="#8998AD" font-family="Arial, Helvetica, sans-serif" font-size="9">Revenue performance this week</text>
+    <path d="M460 497 510 474l49 9 50-37 52 15 50-54 53 24 48-38 39 15v81H460Z" fill="url(#chart)"/>
+    <path d="m460 497 50-23 49 9 50-37 52 15 50-54 53 24 48-38 39 15" stroke="#B9F34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#FFFFFF" stroke-opacity=".08">
+      <path d="M460 414h390M460 448h390M460 482h390"/>
+      <path d="M510 400v103M610 400v103M710 400v103M810 400v103"/>
+    </g>
+
+    <rect x="885" y="341" width="233" height="193" rx="13" fill="#19263A" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <text x="902" y="366" fill="#EAF0F6" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Top products</text>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="902" y="397" fill="#DCE5EF" font-size="10">Whole Milk 1L</text>
+      <text x="1100" y="397" text-anchor="end" fill="#B9F34A" font-size="10" font-weight="700">248 sold</text>
+      <rect x="902" y="405" width="190" height="4" rx="2" fill="#2A394E"/>
+      <rect x="902" y="405" width="155" height="4" rx="2" fill="#B9F34A"/>
+      <text x="902" y="434" fill="#DCE5EF" font-size="10">Fresh Bread</text>
+      <text x="1100" y="434" text-anchor="end" fill="#B9F34A" font-size="10" font-weight="700">191 sold</text>
+      <rect x="902" y="442" width="190" height="4" rx="2" fill="#2A394E"/>
+      <rect x="902" y="442" width="122" height="4" rx="2" fill="#66D9C1"/>
+      <text x="902" y="471" fill="#DCE5EF" font-size="10">Cooking Oil 2L</text>
+      <text x="1100" y="471" text-anchor="end" fill="#B9F34A" font-size="10" font-weight="700">156 sold</text>
+      <rect x="902" y="479" width="190" height="4" rx="2" fill="#2A394E"/>
+      <rect x="902" y="479" width="96" height="4" rx="2" fill="#6688E8"/>
+    </g>
+  </g>
+  <text x="60" y="584" fill="#6F8097" font-family="Arial, Helvetica, sans-serif" font-size="12">A smarter way to run your store</text>
+</svg>

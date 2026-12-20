@@ -23,6 +23,15 @@ export default function LoginPage() {
   const activeDomains = domains.filter((d) => d.active);
   const loginDomainId = selectedDomainId || domainId || activeDomains[0]?.id || '';
   const activeEmps = employees.filter((e) => e.active);
+  const demoDomain = activeDomains.find((d) => /demo/i.test(`${d.name} ${d.code}`));
+
+  const applyDemoPin = (demoPin) => {
+    setMode('staff');
+    if (demoDomain) setSelectedDomainId(demoDomain.id);
+    setEmpId('');
+    setPin(demoPin);
+    setError('');
+  };
 
   useEffect(() => {
     if (mode !== 'staff' || !loginDomainId || !apiConnected) return;
@@ -83,11 +92,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-surface-base flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-surface-base flex items-center justify-center p-4 py-8 relative overflow-x-hidden">
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-[420px] relative z-10">
+      <div className="w-full max-w-[460px] relative z-10 space-y-4">
         <div className="bg-white/4 backdrop-blur-xl border border-white/8 rounded-3xl p-10 shadow-2xl">
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand to-cyan-400 flex items-center justify-center font-black text-xl text-gray-900 shadow-glow">
@@ -201,6 +210,38 @@ export default function LoginPage() {
             </form>
           )}
         </div>
+
+        <section className="bg-surface-card/90 border border-white/8 rounded-2xl p-5 shadow-xl" aria-label="Demo login credentials">
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <h2 className="text-sm font-bold text-slate-100">Try the demo</h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Select the Demo company, then choose its matching pre-created employee.
+              </p>
+            </div>
+            <span className="text-[10px] uppercase tracking-wider font-bold text-brand bg-brand/10 rounded-full px-2.5 py-1">
+              Demo access
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => applyDemoPin('2643')}
+              className="text-left bg-surface-input border border-white/8 hover:border-brand/40 rounded-xl p-3 transition-colors"
+            >
+              <span className="block text-xs font-semibold text-slate-200">Admin account</span>
+              <span className="block text-xs text-brand font-mono mt-2">PIN: 2643</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => applyDemoPin('4362')}
+              className="text-left bg-surface-input border border-white/8 hover:border-brand/40 rounded-xl p-3 transition-colors"
+            >
+              <span className="block text-xs font-semibold text-slate-200">Cashier account</span>
+              <span className="block text-xs text-brand font-mono mt-2">PIN: 4362</span>
+            </button>
+          </div>
+        </section>
       </div>
 
       <ToastContainer />
