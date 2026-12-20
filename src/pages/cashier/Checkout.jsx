@@ -1,5 +1,5 @@
 // src/pages/cashier/Checkout.jsx
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { getProduct, getInventory, getCategory, getRAGStatus, computeSaleTotals, nextTxnRef, fmt, fmtDateTime, getEmployee, getBranch } from '../../data/helpers';
 import Button from '../../components/ui/Button';
@@ -27,7 +27,7 @@ function CartPanel({ cart, setCart, branchId, products, inventory, onPay }) {
   const totals = computeSaleTotals(cart, products);
 
   return (
-    <div className="flex flex-col bg-surface-card border border-white/10 rounded-2xl h-full shadow-card overflow-hidden">
+    <div className="flex h-[440px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface-card shadow-card sm:h-[480px] lg:h-full">
       {/* Cart Header */}
       <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
@@ -160,13 +160,58 @@ function PaymentModal({ open, onClose, cart, products, onComplete }) {
   const totals = computeSaleTotals(cart, products);
   const [method, setMethod] = useState('');
   const [tendered, setTendered] = useState('');
+  const [mpesaPhone, setMpesaPhone] = useState('');
+  const [mpesaPromptStatus, setMpesaPromptStatus] = useState('idle');
+  const mpesaTimer = useRef(null);
   const change = Math.max(0, parseFloat(tendered) - totals.grandTotal);
+  const normalizedMpesaPhone = mpesaPhone.replace(/\D/g, '').replace(/^0/, '254');
+  const validMpesaPhone = /^254[17]\d{8}$/.test(normalizedMpesaPhone);
+
+  const clearDemoPushTimer = () => {
+    if (mpesaTimer.current !== null) {
+      window.clearTimeout(mpesaTimer.current);
+      mpesaTimer.current = null;
+    }
+  };
+
+  useEffect(() => () => {
+    if (mpesaTimer.current !== null) window.clearTimeout(mpesaTimer.current);
+  }, []);
+
+  const handleClose = () => {
+    clearDemoPushTimer();
+    setMpesaPromptStatus('idle');
+    setMethod('');
+    setTendered('');
+    setMpesaPhone('');
+    onClose();
+  };
+
+  const startDemoPush = () => {
+    clearDemoPushTimer();
+    setMpesaPromptStatus('sending');
+    mpesaTimer.current = window.setTimeout(() => {
+      mpesaTimer.current = null;
+      const completed = onComplete('M-Pesa', undefined);
+      setMpesaPromptStatus('idle');
+      if (completed) {
+        setMethod('');
+        setMpesaPhone('');
+      }
+    }, 3000);
+  };
+
+  const selectMethod = nextMethod => {
+    clearDemoPushTimer();
+    setMethod(nextMethod);
+    setMpesaPromptStatus('idle');
+  };
 
   return (
-    <Modal open={open} onClose={onClose} title="Process Payment" size="sm"
+    <Modal open={open} onClose={handleClose} title="Process Payment" size="sm"
       footer={<>
-        <Button variant="teal" onClick={onClose}>Cancel</Button>
-        <Button variant="primary" disabled={!method} onClick={() => { if (!method) return; onComplete(method, parseFloat(tendered)); }}>
+        <Button variant="teal" onClick={handleClose}>Cancel</Button>
+        <Button variant="primary" disabled={!method || method === 'M-Pesa'} onClick={() => { if (!method || method === 'M-Pesa') return; onComplete(method, parseFloat(tendered)); }}>
           Complete Sale →
         </Button>
       </>}
@@ -184,7 +229,7 @@ function PaymentModal({ open, onClose, cart, products, onComplete }) {
               <button
                 key={m}
                 type="button"
-                onClick={() => setMethod(m)}
+                onClick={() => selectMethod(m)}
                 className={`py-3 rounded-xl text-sm font-semibold border transition-all duration-150 shadow-button-sm
                   ${method === m
                     ? 'segment-active border-transparent'
@@ -209,8 +254,38 @@ function PaymentModal({ open, onClose, cart, products, onComplete }) {
           </div>
         )}
         {method === 'M-Pesa' && (
-          <div className="bg-surface-input border border-white/7 rounded-xl p-4 text-sm text-slate-400 leading-relaxed">
-            Ask customer to send <strong className="text-brand">{fmt(totals.grandTotal)}</strong> to the business M-Pesa number, then confirm receipt below.
+          <div className="space-y-3">
+            <div className="rounded-xl border border-rag-amber/25 bg-rag-amber-bg p-3 text-xs leading-relaxed text-rag-amber">
+              <strong>Demo STK Push only.</strong> This does not contact Safaricom, charge a customer, or ask for an M-Pesa PIN. The demo automatically approves after a short delay.
+            </div>
+            <Input
+              label="Customer M-Pesa phone number"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              value={mpesaPhone}
+              onChange={event => { clearDemoPushTimer(); setMpesaPhone(event.target.value); setMpesaPromptStatus('idle'); }}
+              placeholder="0712 345 678"
+            />
+            <p className="text-xs text-slate-500">Enter a Kenyan mobile number to simulate an STK prompt for {fmt(totals.grandTotal)}.</p>
+            <Button
+              variant="teal"
+              className="w-full"
+              disabled={!validMpesaPhone || mpesaPromptStatus === 'sending'}
+              onClick={startDemoPush}
+            >
+              {mpesaPromptStatus === 'sending' ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
+                  Processing Demo STK Push…
+                </>
+              ) : 'Send Demo STK Push'}
+            </Button>
+            {mpesaPromptStatus === 'sending' && (
+              <p role="status" aria-live="polite" className="rounded-xl border border-brand/20 bg-brand/5 px-3 py-3 text-center text-sm font-medium text-brand">
+                Processing the demo payment. The sale will complete automatically.
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -355,7 +430,7 @@ export default function Checkout() {
 
     if (!apiConnected || !isOnline) {
       showToast('Sales require an active connection to the server', 'error');
-      return;
+      return false;
     }
 
     dispatch({ type: 'ADD_SALE', payload: sale });
@@ -366,6 +441,7 @@ export default function Checkout() {
 
     setCart([]);
     setPayOpen(false);
+    return true;
   };
 
   const filteredProducts = products.filter(p => {
@@ -375,19 +451,19 @@ export default function Checkout() {
   });
 
   return (
-    <div className="h-[calc(100vh-7.5rem)] flex gap-5">
+    <div className="flex flex-col gap-4 lg:h-[calc(100vh-7.5rem)] lg:flex-row lg:gap-5">
       {/* Left: Catalog Area */}
-      <div className="flex-1 flex flex-col min-w-0 gap-4">
+      <div className="flex min-h-[420px] min-w-0 flex-1 flex-col gap-4 lg:min-h-0">
         {/* Admin branch selector bar */}
         {session?.role === 'Admin' && (
-          <div className="flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl bg-surface-card border border-white/7 shadow-card shrink-0">
+          <div className="flex shrink-0 flex-col gap-3 rounded-2xl border border-white/7 bg-surface-card px-4 py-3.5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
             <div>
               <div className="text-sm font-bold text-slate-100">Admin Checkout</div>
               <div className="text-xs text-slate-500 mt-0.5">
                 {branchId ? `Sales and stock for ${getBranch(branchId, branches)?.name}` : 'Select an active branch'}
               </div>
             </div>
-            <div className="w-60">
+            <div className="w-full sm:w-60">
               <Select value={branchId || ''} onChange={e => selectCheckoutBranch(e.target.value)} className="py-2">
                 <option value="" disabled>Select a branch</option>
                 {activeBranches.map(branch => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
@@ -444,7 +520,7 @@ export default function Checkout() {
               <p className="text-slate-500 text-sm font-medium">No matching products found</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
               {filteredProducts.map(prod => {
                 const inv = getInventory(inventory, branchId, prod.id);
                 const rag = getRAGStatus(inventory, branchId, prod.id, products);
@@ -497,7 +573,7 @@ export default function Checkout() {
       </div>
 
       {/* Right: Order Cart Panel */}
-      <div className="w-[340px] shrink-0">
+      <div className="w-full shrink-0 lg:h-full lg:w-[340px]">
         <CartPanel cart={cart} setCart={setCart} branchId={branchId} products={products} inventory={inventory} onPay={() => setPayOpen(true)} />
       </div>
 

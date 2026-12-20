@@ -19,13 +19,13 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 animate-fade-in"
       style={{ background: 'rgba(14, 20, 24, 0.58)', backdropFilter: 'blur(6px)' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
     >
       <div className={`bg-surface-card border border-white/10 rounded-2xl w-full ${sizes[size]} max-h-[90vh] flex flex-col shadow-modal animate-slide-up`}>
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/7 shrink-0">
+        <div className="flex items-center justify-between px-4 py-4 border-b border-white/7 shrink-0 sm:px-6">
           <h2 className="text-base font-bold text-slate-100">{title}</h2>
           <button
             type="button"
@@ -38,11 +38,11 @@ export default function Modal({
         </div>
 
         {/* Body */}
-        <div className="overflow-y-auto flex-1 p-6">{children}</div>
+        <div className="overflow-y-auto flex-1 p-4 sm:p-6">{children}</div>
 
         {/* Footer */}
         {footer && (
-          <div className="px-6 py-4 border-t border-white/7 flex items-center justify-end gap-3 shrink-0 bg-surface/40 rounded-b-2xl">
+          <div className="px-4 py-4 border-t border-white/7 flex flex-wrap items-center justify-end gap-2 shrink-0 bg-surface/40 rounded-b-2xl sm:gap-3 sm:px-6">
             {footer}
           </div>
         )}

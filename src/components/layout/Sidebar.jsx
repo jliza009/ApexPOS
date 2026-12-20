@@ -39,7 +39,7 @@ const CASHIER_NAV = [
   { to: '/cashier/stocktake', icon: ClipboardCheck,  label: 'Stocktake'       },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ mobileOpen = false, onNavigate }) {
   const { state, dispatch, logAudit } = useApp();
   const navigate = useNavigate();
   const { session, inventory, branches, products, transfers, company } = state;
@@ -66,7 +66,9 @@ export default function Sidebar() {
      }`;
 
   return (
-    <aside className="fixed top-0 left-0 bottom-0 w-64 bg-surface-sidebar shadow-sidebar border-r border-white/10 flex flex-col z-40">
+    <aside className={`fixed top-0 left-0 bottom-0 z-40 flex w-64 flex-col border-r border-white/10 bg-surface-sidebar shadow-sidebar transition-transform duration-200 lg:translate-x-0 ${
+      mobileOpen ? 'translate-x-0' : '-translate-x-full'
+    }`}>
       {/* Brand Header */}
       <div className="h-[72px] flex items-center gap-3 px-6 shrink-0 border-b border-white/10">
         {company.logo ? (
@@ -87,14 +89,14 @@ export default function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-4 space-y-5">
+      <nav aria-label="Primary navigation" className="flex-1 overflow-y-auto py-4 space-y-5">
         {isSuperAdmin && (
           <div className="space-y-1">
             <p className="px-6 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
               Super Admin
             </p>
             {SUPERADMIN_NAV.map(({ to, icon: Icon, label }) => (
-              <NavLink key={to} to={to} className={navLinkClass}>
+              <NavLink key={to} to={to} className={navLinkClass} onClick={onNavigate}>
                 <Icon size={17} className="shrink-0" strokeWidth={2} />
                 <span>{label}</span>
               </NavLink>
@@ -108,7 +110,7 @@ export default function Sidebar() {
               Management
             </p>
             {ADMIN_NAV.map(({ to, icon: Icon, label }) => (
-              <NavLink key={to} to={to} className={navLinkClass}>
+              <NavLink key={to} to={to} className={navLinkClass} onClick={onNavigate}>
                 <Icon size={17} className="shrink-0" strokeWidth={2} />
                 <span>{label}</span>
               </NavLink>
@@ -124,7 +126,7 @@ export default function Sidebar() {
             {CASHIER_NAV.map(({ to, icon: Icon, label }) => {
               if (isAdmin && to.includes('stocktake')) return null;
               return (
-                <NavLink key={to} to={to} className={navLinkClass}>
+                <NavLink key={to} to={to} className={navLinkClass} onClick={onNavigate}>
                   <Icon size={17} className="shrink-0" strokeWidth={2} />
                   <span className="flex-1">{label}</span>
                   {to.includes('inventory') && expiryCount > 0 && (

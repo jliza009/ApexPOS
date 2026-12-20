@@ -305,6 +305,14 @@ html.theme-fade [class*='bg-surface'] {
   }
 }
 
+@media screen and (max-width: 640px) {
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
