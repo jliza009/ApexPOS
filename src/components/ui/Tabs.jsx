@@ -7,15 +7,16 @@ export default function Tabs({ tabs, defaultTab }) {
 
   return (
     <div>
-      <div className="flex border-b border-white/7 mb-6 gap-0">
+      <div className="inline-flex flex-wrap items-center gap-2 mb-6">
         {tabs.map(tab => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => setActive(tab.id)}
-            className={`px-5 py-3 text-sm font-medium border-b-2 transition-all duration-200 flex items-center gap-2
+            className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 flex items-center gap-2
               ${active === tab.id
-                ? 'border-brand text-brand'
-                : 'border-transparent text-slate-500 hover:text-slate-300'
+                ? 'segment-active'
+                : 'bg-surface-card border border-white/7 text-slate-400 shadow-button-sm hover:text-slate-100 hover:bg-surface-hover'
               }`}
           >
             {tab.icon && <span>{tab.icon}</span>}

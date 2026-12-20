@@ -102,8 +102,8 @@ export default function Variance() {
 
   if (entries.length === 0) {
     return (
-      <div>
-        <h1 className="text-2xl font-bold text-slate-100 mb-6">Variance Report</h1>
+      <div className="space-y-5">
+        <p className="text-sm text-slate-500">Expected vs physically counted stock from daily stocktakes</p>
         <Card className="flex flex-col items-center justify-center py-20">
           <div className="text-5xl mb-4 opacity-30">📊</div>
           <p className="text-slate-500">No stocktake data yet. Run a stocktake from the Stocktake page.</p>
@@ -113,11 +113,8 @@ export default function Variance() {
   }
 
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-100">Variance Report</h1>
-        <p className="text-sm text-slate-500 mt-0.5">Expected vs physically counted stock from daily stocktakes</p>
-      </div>
+    <div className="space-y-5">
+      <p className="text-sm text-slate-500">Expected vs physically counted stock from daily stocktakes</p>
 
       <div className="space-y-6">
         {entries.map(stk => {

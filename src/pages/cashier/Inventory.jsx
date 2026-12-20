@@ -131,67 +131,69 @@ export default function Inventory() {
 
   return (
     <div className="space-y-6">
-      {/* Page Title & Branch Filter */}
+      {/* Page Subtitle & Branch Filter */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-slate-100">Inventory</h1>
-          <p className="text-sm text-slate-500 mt-0.5">Stock levels, expiry tracking, and adjustments in table format</p>
+          <p className="text-sm text-slate-500">Stock levels, expiry tracking, and adjustments across branches</p>
         </div>
         {isAdmin && (
-          <Select value={selectedBranch} onChange={e => setSelectedBranch(e.target.value)} className="w-auto">
+          <Select value={selectedBranch} onChange={e => setSelectedBranch(e.target.value)} className="w-auto min-w-[180px]">
             {branches.filter(b => b.active).map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
           </Select>
         )}
       </div>
 
-      {/* Horizontal Tabs: Expired & All above the search bar */}
-      <div className="flex flex-wrap gap-2 pb-1 border-b border-white/5">
-        <button
-          onClick={() => setActiveTab('all')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border
-            ${activeTab === 'all'
-              ? 'bg-brand/10 border-brand/20 text-brand'
-              : 'bg-surface-card border-white/5 text-slate-400 hover:text-slate-200 hover:bg-white/4'}`}
-        >
-          <Layers size={15} />
-          <span>All Items</span>
-        </button>
-        <button
-          onClick={() => setActiveTab('expiring')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border
-            ${activeTab === 'expiring'
-              ? 'bg-rag-amber/10 border-rag-amber/20 text-rag-amber'
-              : 'bg-surface-card border-white/5 text-slate-400 hover:text-slate-200 hover:bg-white/4'}`}
-        >
-          <AlertTriangle size={15} />
-          <span>Expired & Expiring</span>
-          {expiringCount > 0 && (
-            <span className="bg-rag-amber text-gray-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full ml-1.5">
-              {expiringCount}
-            </span>
-          )}
-        </button>
-      </div>
+      {/* Filter Tabs + Search grouped on one clean row */}
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('all')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200
+              ${activeTab === 'all'
+                ? 'segment-active'
+                : 'bg-surface-card border border-white/7 text-slate-400 shadow-button-sm hover:text-slate-100 hover:bg-surface-hover'}`}
+          >
+            <Layers size={15} />
+            <span>All Items</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('expiring')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200
+              ${activeTab === 'expiring'
+                ? 'bg-accent accent-foreground shadow-button'
+                : 'bg-surface-card border border-white/7 text-slate-400 shadow-button-sm hover:text-slate-100 hover:bg-surface-hover'}`}
+          >
+            <AlertTriangle size={15} />
+            <span>Expired & Expiring</span>
+            {expiringCount > 0 && (
+              <span className="bg-rag-red text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full ml-1">
+                {expiringCount}
+              </span>
+            )}
+          </button>
+        </div>
 
-      <div className="space-y-4">
-        {expiringCount > 0 && activeTab === 'all' && (
-          <div className="bg-rag-amber/10 border border-rag-amber/25 rounded-xl px-4 py-3 text-sm text-rag-amber flex items-center justify-between">
-            <span>⚠️ <strong>Expiry Alert:</strong> {expiringCount} item(s) have expired or are expiring within {state.company.expiryWarningDays} days.</span>
-            <button onClick={() => setActiveTab('expiring')} className="text-xs font-bold underline hover:no-underline">View Expiring</button>
-          </div>
-        )}
-
-        {/* Search bar */}
-        <div className="relative max-w-sm">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+        <div className="relative w-full sm:w-72">
+          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             placeholder="Search products by name or SKU…"
             value={filter}
             onChange={e => setFilter(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 bg-surface-input border border-white/8 rounded-xl text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+            className="w-full pl-10 pr-4 py-2.5 bg-surface-card border border-white/7 rounded-full text-sm text-slate-100 placeholder-slate-500 shadow-button-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all"
           />
         </div>
+      </div>
+
+      <div className="space-y-4">
+        {expiringCount > 0 && activeTab === 'all' && (
+          <div className="bg-rag-amber-bg border border-rag-amber/20 rounded-2xl px-5 py-3.5 text-sm text-rag-amber flex items-center justify-between shadow-button-sm">
+            <span><strong>Expiry Alert:</strong> {expiringCount} item(s) have expired or expire within {state.company.expiryWarningDays} days.</span>
+            <button type="button" onClick={() => setActiveTab('expiring')} className="text-xs font-bold underline hover:no-underline ml-4 shrink-0">View Expiring</button>
+          </div>
+        )}
 
         {/* Table List Layout ("in a line instead of cards/tabs") */}
         <Card className="overflow-hidden">
@@ -223,10 +225,8 @@ export default function Inventory() {
                   const dLeft = nearestExpiry ? Math.floor((new Date(nearestExpiry.expiryDate) - new Date()) / 86400000) : null;
 
                   const rowBg = inv.qty === 0
-                    ? 'bg-rag-red/5 hover:bg-rag-red/8'
-                    : rag.stock === 'amber'
-                    ? 'hover:bg-rag-amber/4'
-                    : 'hover:bg-white/2';
+                    ? 'bg-rag-red-bg/50 surface-row-hover'
+                    : 'surface-row-hover';
 
                   return (
                     <tr key={prod.id} className={`border-b border-white/5 transition-colors ${rowBg}`}>

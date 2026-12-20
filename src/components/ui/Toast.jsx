@@ -1,5 +1,4 @@
 // src/components/ui/Toast.jsx
-import { useEffect } from 'react';
 import { CheckCircle, XCircle, AlertTriangle, Info, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -17,12 +16,14 @@ function ToastItem({ toast }) {
   const color = colors[toast.type] || colors.info;
 
   return (
-    <div className={`flex items-center gap-3 p-3 pl-4 bg-surface-card border border-white/10 border-l-4 ${color} rounded-xl shadow-card min-w-[280px] max-w-[400px] animate-slide-in-right`}>
-      <Icon size={16} className="shrink-0" />
-      <span className="text-sm text-slate-200 flex-1">{toast.message}</span>
+    <div className={`flex items-center gap-3 px-4 py-3 bg-surface-card border border-white/10 border-l-4 ${color} rounded-2xl shadow-modal min-w-[280px] max-w-[400px] animate-slide-in-right`}>
+      <Icon size={17} className="shrink-0" />
+      <span className="text-sm font-medium text-slate-100 flex-1">{toast.message}</span>
       <button
+        type="button"
         onClick={() => dispatch({ type: 'REMOVE_TOAST', payload: toast.id })}
-        className="text-slate-500 hover:text-slate-300 shrink-0"
+        aria-label="Dismiss notification"
+        className="text-slate-400 hover:text-slate-100 shrink-0 p-1 rounded-md"
       >
         <X size={14} />
       </button>
@@ -33,7 +34,7 @@ function ToastItem({ toast }) {
 export default function ToastContainer() {
   const { state } = useApp();
   return (
-    <div className="fixed bottom-5 right-5 z-[2000] flex flex-col gap-2">
+    <div className="fixed bottom-5 right-5 z-[2000] flex flex-col gap-2.5">
       {state.toasts.map(t => <ToastItem key={t.id} toast={t} />)}
     </div>
   );

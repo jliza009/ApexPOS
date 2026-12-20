@@ -247,24 +247,23 @@ export default function StockMovement() {
 
   return (
     <div className="space-y-6">
-      {/* Title & Filters */}
+      {/* Subtitle & Filters grouped cleanly */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-100">Stock Movement</h1>
-          <p className="text-sm text-slate-500 mt-0.5">Daily reconciliation sheet displaying opening, transactions, closing, counted physical stock, and discrepancy variance</p>
-        </div>
-        <div className="flex items-center gap-3 flex-wrap">
+        <p className="text-sm text-slate-500 max-w-xl">
+          Daily reconciliation sheet displaying opening stock, movements, closing balance, counted stock, and variance
+        </p>
+        <div className="flex items-center gap-2.5 flex-wrap bg-surface-card border border-white/7 rounded-2xl p-2 shadow-button-sm">
           <input
             type="date"
             value={selectedDate}
             max={new Date().toISOString().split('T')[0]}
             onChange={e => setSelectedDate(e.target.value)}
-            className="bg-surface-card border border-white/8 rounded-xl px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-brand"
+            className="bg-surface-input border border-white/8 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-brand"
           />
-          <Select value={selectedBranch} onChange={e => setSelectedBranch(e.target.value)} className="w-auto">
+          <Select value={selectedBranch} onChange={e => setSelectedBranch(e.target.value)} className="w-auto py-2">
             {activeBranches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
           </Select>
-          <Button variant="secondary" onClick={downloadReport}>
+          <Button variant="teal" size="sm" onClick={downloadReport}>
             <FileText size={15} /> Download PDF
           </Button>
         </div>
@@ -322,7 +321,7 @@ export default function StockMovement() {
             </thead>
             <tbody>
               {rows.map(row => (
-                <tr key={row.prod.id} className="border-b border-white/5 hover:bg-white/2 transition-colors">
+                <tr key={row.prod.id} className="border-b border-white/5 last:border-b-0 surface-row-hover transition-colors">
                   <td className="px-5 py-3.5">
                     <div className="font-semibold text-slate-200 text-sm">{row.prod.name}</div>
                     <div className="text-[10px] text-slate-600 mt-0.5">{row.prod.sku}</div>

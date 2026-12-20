@@ -58,8 +58,8 @@ export default function Branches() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div><h1 className="text-2xl font-bold text-slate-100">Branches</h1><p className="text-sm text-slate-500 mt-0.5">Manage store locations</p></div>
+      <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
+        <p className="text-sm text-slate-500">Manage store locations across your business</p>
         <Button variant="primary" onClick={() => setModal({ open: true, branch: null })}><Plus size={16} /> Add Branch</Button>
       </div>
 

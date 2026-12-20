@@ -1,8 +1,8 @@
 // src/components/ui/RAGDot.jsx
 const colors = {
-  green: 'bg-rag-green shadow-[0_0_6px_theme(colors.rag.green)]',
-  amber: 'bg-rag-amber shadow-[0_0_6px_theme(colors.rag.amber)]',
-  red:   'bg-rag-red shadow-[0_0_6px_theme(colors.rag.red)] rag-dot-red',
+  green: 'bg-rag-green',
+  amber: 'bg-rag-amber',
+  red:   'bg-rag-red rag-dot-red',
 };
 
 export default function RAGDot({ status, size = 'sm' }) {
@@ -14,12 +14,12 @@ export default function RAGDot({ status, size = 'sm' }) {
 
 export function RAGBadge({ status, label }) {
   const variants = {
-    green: 'bg-rag-green/12 text-rag-green',
-    amber: 'bg-rag-amber/12 text-rag-amber',
-    red:   'bg-rag-red/12 text-rag-red',
+    green: 'bg-rag-green-bg text-rag-green',
+    amber: 'bg-rag-amber-bg text-rag-amber',
+    red:   'bg-rag-red-bg text-rag-red',
   };
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${variants[status] || variants.green}`}>
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold leading-none ${variants[status] || variants.green}`}>
       <RAGDot status={status} />
       {label}
     </span>

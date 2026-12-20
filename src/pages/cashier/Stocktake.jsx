@@ -119,7 +119,7 @@ export default function Stocktake() {
             {products.map(prod => {
               const val = counts[prod.id];
               return (
-                <tr key={prod.id} className="border-t border-white/5 hover:bg-white/2 transition-colors">
+                <tr key={prod.id} className="border-t border-white/5 surface-row-hover transition-colors">
                   <td className="px-5 py-4">
                     <div className="font-semibold text-sm text-slate-200">{prod.name}</div>
                     <div className="text-xs text-slate-500 mt-0.5">{prod.sku}</div>

@@ -97,10 +97,7 @@ export default function Settings() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-100">Settings</h1>
-        <p className="text-sm text-slate-500 mt-0.5">Configure system parameters, business profile, and receipt preferences</p>
-      </div>
+      <p className="text-sm text-slate-500">Configure system parameters, business profile, appearance, and receipt preferences</p>
 
       <form onSubmit={handleSave} className="space-y-6">
         <Card className="p-6">
@@ -126,7 +123,7 @@ export default function Settings() {
               <div className="flex items-center gap-6">
                 {logo ? (
                   <div className="relative group shrink-0">
-                    <img src={logo} alt="Business logo preview" className="w-20 h-20 object-contain rounded-xl border border-white/10 bg-white/5" />
+                    <img src={logo} alt="Business logo preview" className="w-20 h-20 object-contain rounded-xl border border-white/10 bg-surface-input p-1" />
                     <button type="button" onClick={() => setLogo('')}
                       className="absolute -top-1.5 -right-1.5 bg-rag-red text-white w-5 h-5 rounded-full text-xs flex items-center justify-center shadow hover:bg-red-600 transition-colors">
                       ✕
@@ -138,7 +135,7 @@ export default function Settings() {
                   </div>
                 )}
                 <div className="flex-1">
-                  <label className="relative cursor-pointer bg-surface-hover hover:bg-surface-hover/80 text-slate-300 border border-white/8 rounded-xl px-4 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 max-w-[200px]">
+                  <label className="relative cursor-pointer bg-surface-input hover:bg-surface-hover text-slate-200 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 max-w-[200px] shadow-button-sm transition-all">
                     <UploadCloud size={16} />
                     <span>Upload Logo Image</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleLogoUpload} />

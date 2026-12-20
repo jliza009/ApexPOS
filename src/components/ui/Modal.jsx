@@ -20,14 +20,19 @@ export default function Modal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in"
-      style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(4px)' }}
+      style={{ background: 'rgba(14, 20, 24, 0.58)', backdropFilter: 'blur(6px)' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
     >
-      <div className={`bg-surface-card border border-white/8 rounded-2xl w-full ${sizes[size]} max-h-[90vh] flex flex-col shadow-2xl animate-slide-up`}>
+      <div className={`bg-surface-card border border-white/10 rounded-2xl w-full ${sizes[size]} max-h-[90vh] flex flex-col shadow-modal animate-slide-up`}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/7 shrink-0">
           <h2 className="text-base font-bold text-slate-100">{title}</h2>
-          <button onClick={onClose} className="text-slate-500 hover:text-slate-200 transition-colors p-1 rounded-md hover:bg-white/5">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="text-slate-400 hover:text-slate-100 transition-colors p-1.5 rounded-lg hover:bg-white/5"
+          >
             <X size={18} />
           </button>
         </div>
@@ -37,7 +42,7 @@ export default function Modal({
 
         {/* Footer */}
         {footer && (
-          <div className="px-6 py-4 border-t border-white/7 flex items-center justify-end gap-3 shrink-0">
+          <div className="px-6 py-4 border-t border-white/7 flex items-center justify-end gap-3 shrink-0 bg-surface/40 rounded-b-2xl">
             {footer}
           </div>
         )}
@@ -54,7 +59,7 @@ export function ConfirmModal({ open, onClose, onConfirm, title, message, confirm
         <Button variant={danger ? 'danger' : 'primary'} onClick={() => { onConfirm(); onClose(); }}>{confirmLabel}</Button>
       </>}
     >
-      <p className="text-slate-400 text-sm">{message}</p>
+      <p className="text-slate-400 text-sm leading-relaxed">{message}</p>
     </Modal>
   );
 }

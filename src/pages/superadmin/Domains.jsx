@@ -98,13 +98,10 @@ export default function Domains() {
   return (
     <div>
       {/* ── Header ── */}
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-100">Domains</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Each domain is a separate business tenant with its own staff, branches, and catalog.
-          </p>
-        </div>
+      <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
+        <p className="text-sm text-slate-500">
+          Each domain is a separate business tenant with its own staff, branches, and catalog.
+        </p>
         <Button variant="primary" onClick={() => setDomainOpen(true)}>
           <Plus size={16} /> New domain
         </Button>

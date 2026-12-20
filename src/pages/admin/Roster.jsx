@@ -20,20 +20,18 @@ export default function Roster() {
   };
 
   const getChipStyle = (assignment) => {
-    if (!assignment) return 'text-slate-400 bg-white/4 border-white/10';
-    if (assignment === 'OFF') return 'text-slate-500 bg-white/5 border-white/10';
+    if (!assignment) return 'text-slate-400 bg-surface-input border-white/10';
+    if (assignment === 'OFF') return 'text-slate-500 bg-surface border-white/10';
     return 'text-brand bg-brand/10 border-brand/30';
   };
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <div><h1 className="text-2xl font-bold text-slate-100">Staff Roster</h1>
-          <p className="text-sm text-slate-500 mt-0.5">Schedule employees to branches — controls cashier login access</p></div>
-      </div>
+    <div className="space-y-5">
+      <p className="text-sm text-slate-500">Schedule employees to branches — controls cashier login access</p>
 
-      <div className="mb-4 flex items-center gap-2 bg-brand/8 border border-brand/25 rounded-xl px-4 py-2.5 text-sm text-brand">
-        🔑 <strong>Access Control:</strong> Cashiers can only log in to their rostered branch today. Admins are never restricted.
+      <div className="flex items-center gap-2.5 bg-brand/10 border border-brand/20 rounded-2xl px-5 py-3 text-sm text-brand shadow-button-sm">
+        <span>🔑</span>
+        <span><strong>Access Control:</strong> Cashiers can only log in to their rostered branch today. Admins are never restricted.</span>
       </div>
 
       <Card>

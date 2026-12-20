@@ -1,4 +1,5 @@
-import { createContext, useContext, useReducer, useCallback, useEffect, useRef } from 'react';
+import { createContext, useContext, useReducer, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { EMPTY_COMPANY } from '../data/db';
 import { api, SYNC_ACTIONS } from '../services/api';
 
@@ -21,6 +22,7 @@ const emptyState = {
   isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
   apiConnected: false,
   apiLoading: true,
+  theme: 'light',
   domainId: null,
   domains: [],
   toasts: [],
@@ -33,6 +35,7 @@ function reducer(state, action) {
     case 'CLEAR_SESSION': return { ...state, session: null };
     case 'SET_API_CONNECTED': return { ...state, apiConnected: action.payload };
     case 'SET_API_LOADING': return { ...state, apiLoading: action.payload };
+    case 'SET_THEME': return { ...state, theme: action.payload };
     case 'SET_ONLINE': return { ...state, isOnline: action.payload };
     case 'HYDRATE_FROM_API': {
       const p = action.payload;
@@ -109,10 +112,25 @@ function reducer(state, action) {
 
 export const AppContext = createContext(null);
 
+function getInitialTheme() {
+  return localStorage.getItem('apexpos-theme') === 'dark' ? 'dark' : 'light';
+}
+
 export function AppProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, emptyState);
+  const [state, dispatch] = useReducer(reducer, emptyState, (initialState) => ({
+    ...initialState,
+    theme: getInitialTheme(),
+  }));
   const stateRef = useRef(state);
   stateRef.current = state;
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (root.dataset.theme !== state.theme) {
+      root.dataset.theme = state.theme;
+    }
+    localStorage.setItem('apexpos-theme', state.theme);
+  }, [state.theme]);
 
   const loadFromApi = useCallback(async (domainId = null, silent = false) => {
     if (!silent) dispatch({ type: 'SET_API_LOADING', payload: true });
@@ -173,8 +191,35 @@ export function AppProvider({ children }) {
     return entry;
   }, [smartDispatch]);
 
+  const toggleTheme = useCallback(() => {
+    const next = stateRef.current.theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
+    const prefersReduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const applyTheme = () => {
+      root.dataset.theme = next;
+      localStorage.setItem('apexpos-theme', next);
+      flushSync(() => {
+        dispatch({ type: 'SET_THEME', payload: next });
+      });
+    };
+
+    if (typeof document !== 'undefined' && document.startViewTransition && !prefersReduced) {
+      try {
+        document.startViewTransition(applyTheme);
+        return;
+      } catch {
+        // Fall through to lightweight CSS fallback
+      }
+    }
+
+    root.classList.add('theme-fade');
+    applyTheme();
+    window.setTimeout(() => root.classList.remove('theme-fade'), 260);
+  }, []);
+
   return (
-    <AppContext.Provider value={{ state, dispatch: smartDispatch, logAudit, showToast, reloadFromApi: loadFromApi }}>
+    <AppContext.Provider value={{ state, dispatch: smartDispatch, logAudit, showToast, reloadFromApi: loadFromApi, toggleTheme }}>
       {children}
     </AppContext.Provider>
   );

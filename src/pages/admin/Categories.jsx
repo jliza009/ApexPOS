@@ -41,24 +41,23 @@ export default function Categories() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div><h1 className="text-2xl font-bold text-slate-100">Product Categories</h1>
-          <p className="text-sm text-slate-500 mt-0.5">Company-wide categories shared across all branches</p></div>
+      <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
+        <p className="text-sm text-slate-500">Company-wide categories shared across all branches</p>
         <Button variant="primary" onClick={() => setModal({ open: true, category: null })}><Plus size={16} /> Add Category</Button>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {state.categories.map(c => (
           <div key={c.id} onClick={() => setModal({ open: true, category: c })}
-            className="bg-surface-card border border-white/7 rounded-2xl p-5 text-center cursor-pointer hover:border-brand/40 hover:-translate-y-1 transition-all duration-200 flex flex-col items-center justify-center min-h-[100px]">
-            <div className="font-semibold text-sm text-slate-200">{c.name}</div>
-            <div className="text-xs text-slate-600 mt-1">{state.products.filter(p => p.category === c.id).length} products</div>
+            className="card-surface-interactive rounded-2xl p-5 text-center cursor-pointer flex flex-col items-center justify-center min-h-[112px]">
+            <div className="font-bold text-sm text-slate-100">{c.name}</div>
+            <div className="text-xs text-slate-500 mt-1">{state.products.filter(p => p.category === c.id).length} products</div>
           </div>
         ))}
         <div onClick={() => setModal({ open: true, category: null })}
-          className="bg-surface-card border-2 border-dashed border-white/10 rounded-2xl p-5 text-center cursor-pointer hover:border-brand/40 flex flex-col items-center justify-center min-h-[100px] transition-all duration-200">
-          <div className="text-2xl text-slate-600 mb-1">+</div>
-          <div className="text-xs text-slate-600">Add Category</div>
+          className="bg-surface-card border-2 border-dashed border-white/10 rounded-2xl p-5 text-center cursor-pointer hover:border-brand/50 hover:bg-brand/5 shadow-button-sm flex flex-col items-center justify-center min-h-[112px] transition-all duration-200">
+          <div className="text-2xl text-brand mb-1">+</div>
+          <div className="text-xs font-semibold text-slate-500">Add Category</div>
         </div>
       </div>
 

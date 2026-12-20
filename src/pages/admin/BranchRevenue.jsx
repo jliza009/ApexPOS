@@ -95,21 +95,18 @@ export default function BranchRevenue() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-100">Branch Revenue</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Sales by branch with stockholding and conversion rate — daily, weekly, or monthly
-          </p>
-        </div>
+      <div className="flex items-center justify-between gap-4 mb-5 flex-wrap">
+        <p className="text-sm text-slate-500">
+          Sales by branch with stockholding and conversion rate — daily, weekly, or monthly
+        </p>
         {report && (
-          <Button variant="secondary" onClick={() => downloadCsv(report)}>
-            <Download size={16} /> Download CSV
+          <Button variant="teal" size="sm" onClick={() => downloadCsv(report)}>
+            <Download size={15} /> Download CSV
           </Button>
         )}
       </div>
 
-      <div className="flex flex-wrap gap-3 items-end mb-6 p-4 bg-surface-card border border-white/7 rounded-2xl">
+      <div className="flex flex-wrap gap-3 items-end mb-6 p-5 bg-surface-card border border-white/7 rounded-2xl shadow-card">
         <Select label="Report period" value={period} onChange={(e) => setPeriod(e.target.value)}>
           <option value="daily">Daily</option>
           <option value="weekly">Weekly</option>
